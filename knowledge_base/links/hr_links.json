@@ -1,0 +1,6 @@
+[
+  {"title": "HR Portal", "url": "https://hr.stafflyx.com", "description": "Apply for leave, view payslips, update goals and personal details.", "category": "general", "tags": ["leave", "payslips", "portal"]},
+  {"title": "Benefits Enrollment Portal", "url": "https://benefits.stafflyx.com", "description": "Enrol in or change health, dental, vision and 401(k) benefits.", "category": "benefits", "tags": ["insurance", "401k", "enrollment"]},
+  {"title": "Learning Management System", "url": "https://learning.stafflyx.com", "description": "Training courses, certifications and mandatory compliance modules.", "category": "training", "tags": ["training", "courses", "LMS"]},
+  {"title": "Ethics Hotline", "url": "https://hr.stafflyx.com/ethics", "description": "Report a concern confidentially or anonymously.", "category": "policies", "tags": ["harassment", "complaint", "ethics"]}
+]

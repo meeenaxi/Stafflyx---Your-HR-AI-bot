@@ -1,5 +1,5 @@
 """
-NovaCorp HR AI Assistant - System Configuration
+Stafflyx HR AI Assistant - System Configuration
 """
 import os
 from pathlib import Path
@@ -21,9 +21,9 @@ KB_CATEGORIES = {
 # ─── MySQL Configuration ──────────────────────────────────────────────────────
 MYSQL_HOST      = os.getenv("MYSQL_HOST",     "127.0.0.1")
 MYSQL_PORT      = int(os.getenv("MYSQL_PORT", "3306"))
-MYSQL_USER      = os.getenv("MYSQL_USER",     "novacorp_user")
-MYSQL_PASSWORD  = os.getenv("MYSQL_PASSWORD", "novacorp_pass")
-MYSQL_DATABASE  = os.getenv("MYSQL_DB",       "novacorp_hr")
+MYSQL_USER      = os.getenv("MYSQL_USER",     "stafflyx_user")
+MYSQL_PASSWORD  = os.getenv("MYSQL_PASSWORD", "stafflyx_pass")
+MYSQL_DATABASE  = os.getenv("MYSQL_DB",       "stafflyx_hr")
 MYSQL_AUTH_PLUGIN = "mysql_native_password"
 
 # ─── LLM (Ollama) ─────────────────────────────────────────────────────────────
@@ -53,7 +53,7 @@ SIMILARITY_THRESHOLD = 0.25
 
 # ─── Auth ─────────────────────────────────────────────────────────────────────
 ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
-ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "novacorp@admin2024")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "stafflyx@admin2024")
 
 # ─── Supported file types ─────────────────────────────────────────────────────
 SUPPORTED_DOC_TYPES   = [".pdf", ".docx", ".md", ".txt"]

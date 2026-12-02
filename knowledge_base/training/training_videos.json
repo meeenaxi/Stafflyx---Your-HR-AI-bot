@@ -1,0 +1,7 @@
+[
+  {"title": "Welcome to Stafflyx: New Joiner Onboarding", "duration_minutes": 25, "url": "https://learning.stafflyx.com/onboarding", "description": "Company mission, values, org structure and your first 90 days.", "topics": ["onboarding", "company culture", "first week"]},
+  {"title": "Using the HR Portal", "duration_minutes": 12, "url": "https://learning.stafflyx.com/hr-portal", "description": "How to apply for leave, download payslips and update personal details.", "topics": ["leave application", "payslips", "HR portal"]},
+  {"title": "Code of Conduct and Anti-Harassment Training", "duration_minutes": 40, "url": "https://learning.stafflyx.com/conduct", "description": "Mandatory annual training on respectful workplace behaviour and how to report concerns.", "topics": ["code of conduct", "harassment", "compliance"]},
+  {"title": "Information Security Essentials", "duration_minutes": 30, "url": "https://learning.stafflyx.com/security", "description": "Phishing, passwords, VPN use and data protection when working remotely.", "topics": ["security", "remote work", "data protection"]},
+  {"title": "Setting Great OKRs", "duration_minutes": 20, "url": "https://learning.stafflyx.com/okrs", "description": "How to write measurable goals and prepare for your performance review.", "topics": ["goals", "OKR", "performance review"]}
+]

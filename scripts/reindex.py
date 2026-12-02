@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-NovaCorp HR AI - Re-index CLI
+Stafflyx HR AI - Re-index CLI
 Re-indexes the knowledge base from the command line.
 Usage:
     python scripts/reindex.py           # incremental upsert
@@ -18,7 +18,7 @@ from backend.ingestion.pipeline import ingest_all
 if __name__ == "__main__":
     reset = "--reset" in sys.argv
     if reset:
-        print("⚠️  Reset mode: wiping ChromaDB collection before re-indexing...")
+        print("⚠️  Reset mode: wiping FAISS index before re-indexing...")
 
     print("🔄 Starting re-index...\n")
     result = ingest_all(reset=reset)

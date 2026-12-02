@@ -19,7 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from config.settings import ADMIN_USERNAME, ADMIN_PASSWORD, COMPANY_NAME, KB_CATEGORIES
 from backend.ingestion.pipeline import ingest_all, ingest_uploaded_file, get_kb_overview
-from backend.vector_db.chroma_store import get_vector_store
+from backend.vector_db.faiss_store import get_vector_store
 from backend.llm.ollama_client import check_ollama_available
 from backend.agents.employee_service import get_employee_list, get_employee_by_id
 
@@ -406,7 +406,7 @@ tr:hover td{background:rgba(133,118,255,.05)}
     <div class="page" id="page-kb">
       <div class="page-hd">
         <div class="page-title">Knowledge Base</div>
-        <div class="page-sub">All indexed files and ChromaDB vector store statistics.</div>
+        <div class="page-sub">All indexed files and FAISS vector store statistics.</div>
       </div>
       <div class="two-col">
         <div class="card">
@@ -437,7 +437,7 @@ tr:hover td{background:rgba(133,118,255,.05)}
         </div>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
           <input type="checkbox" id="reset-toggle" style="width:15px;height:15px;cursor:pointer"/>
-          <label for="reset-toggle" style="font-size:.85rem;cursor:pointer;color:var(--text)">Reset ChromaDB before re-indexing</label>
+          <label for="reset-toggle" style="font-size:.85rem;cursor:pointer;color:var(--text)">Reset FAISS index before re-indexing</label>
         </div>
         <button class="btn btn-primary" onclick="doReindex()">Start Re-Index</button>
         <div id="reindex-result" class="result-box" style="display:none"></div>
@@ -782,11 +782,11 @@ async def api_dashboard(request: Request):
     health_rows = [
         ("AI Engine (Ollama)", "dot-green" if ollama_ok else "dot-yellow",
          "Online" if ollama_ok else "Offline — demo mode active"),
-        ("ChromaDB Vector Store", "dot-green",
+        ("FAISS Vector Store", "dot-green",
          f"Connected &mdash; {stats.get('total_chunks', 0):,} chunks indexed"),
         ("MySQL Database", "dot-green" if mysql_ok else "dot-red",
          f"Connected &mdash; {len(employees)} employees loaded" if mysql_ok else "Unavailable — check credentials"),
-        ("Embedding Model", "dot-green", "all-MiniLM-L6-v2 (local)"),
+        ("Embedding Model", "dot-green", f"{stats.get('embedder', 'all-MiniLM-L6-v2')} (local)"),
         ("Knowledge Base", "dot-green",
          f"{stats.get('unique_files', 0)} files indexed across {len(KB_CATEGORIES)} categories"),
     ]
@@ -1022,10 +1022,10 @@ async def api_status(request: Request):
     items = [
         ("AI Engine (Ollama)", "dot-green" if ollama_ok else "dot-yellow",
          "Online" if ollama_ok else "Offline &mdash; demo mode active"),
-        ("ChromaDB", "dot-green",
+        ("FAISS Vector Store", "dot-green",
          f"Connected &mdash; {stats.get('total_chunks', 0):,} chunks"),
         ("MySQL Database", "dot-green" if mysql_ok else "dot-red", mysql_msg),
-        ("Embedding Model", "dot-green", "all-MiniLM-L6-v2 (local)"),
+        ("Embedding Model", "dot-green", f"{stats.get('embedder', 'all-MiniLM-L6-v2')} (local)"),
         ("Knowledge Base", "dot-green",
          f"{stats.get('unique_files', 0)} files across {len(KB_CATEGORIES)} categories"),
         ("Admin Session", "dot-green", "Active"),
