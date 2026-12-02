@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-NovaCorp HR AI - Setup & Seed Script
+Stafflyx HR AI - Setup & Seed Script
 Run once after installation.
 
 Steps:
@@ -8,7 +8,7 @@ Steps:
   2. Check Ollama availability
   3. Create required directories
   4. Seed MySQL with demo employee data
-  5. Index knowledge base into ChromaDB
+  5. Index knowledge base into FAISS
 """
 
 import sys
@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 def banner():
     print("""
 +--------------------------------------------------------------+
-|         NovaCorp HR AI Assistant  --  Setup & Seed           |
+|         Stafflyx HR AI Assistant  --  Setup & Seed           |
 +--------------------------------------------------------------+
     """)
 
@@ -88,7 +88,7 @@ def create_directories():
 def seed_mysql():
     """
     Seed MySQL with demo employee data.
-    Uses the same schema as database/setup_mysql.py (create_novacorp_db.py variant).
+    Creates the schema and inserts the five fictional demo employees.
     """
     logger.info("Seeding MySQL database...")
     try:
@@ -193,11 +193,11 @@ def seed_mysql():
 
     # ── Demo data ─────────────────────────────────────────────────────────────
     EMPLOYEES = [
-        ("EMP001","1234","Alice Johnson",  "Engineering","Senior Software Engineer","L5","David Chen",  "2021-03-15","alice.johnson@novacorp.com",  "+1-555-0101"),
-        ("EMP002","5678","Brian Martinez", "Marketing",  "Marketing Manager",       "L4","Sarah Kim",   "2020-07-20","brian.martinez@novacorp.com", "+1-555-0102"),
-        ("EMP003","9012","Carol White",    "HR",         "HR Business Partner",     "L3","Janet Lee",   "2022-01-10","carol.white@novacorp.com",    "+1-555-0103"),
-        ("EMP004","3456","David Chen",     "Engineering","Engineering Director",    "L7","Emma Walsh",  "2018-06-01","david.chen@novacorp.com",     "+1-555-0104"),
-        ("EMP005","7890","Priya Sharma",   "Finance",    "Financial Analyst",       "L3","Mark Benson", "2023-02-14","priya.sharma@novacorp.com",   "+1-555-0105"),
+        ("EMP001","1234","Alice Johnson",  "Engineering","Senior Software Engineer","L5","David Chen",  "2021-03-15","alice.johnson@stafflyx.com",  "+1-555-0101"),
+        ("EMP002","5678","Brian Martinez", "Marketing",  "Marketing Manager",       "L4","Sarah Kim",   "2020-07-20","brian.martinez@stafflyx.com", "+1-555-0102"),
+        ("EMP003","9012","Carol White",    "HR",         "HR Business Partner",     "L3","Janet Lee",   "2022-01-10","carol.white@stafflyx.com",    "+1-555-0103"),
+        ("EMP004","3456","David Chen",     "Engineering","Engineering Director",    "L7","Emma Walsh",  "2018-06-01","david.chen@stafflyx.com",     "+1-555-0104"),
+        ("EMP005","7890","Priya Sharma",   "Finance",    "Financial Analyst",       "L3","Mark Benson", "2023-02-14","priya.sharma@stafflyx.com",   "+1-555-0105"),
     ]
     LEAVE = [
         ("EMP001", 20,  7, 13, 10, 2,  8, 5, 1, 4, 1),
@@ -249,9 +249,9 @@ def seed_mysql():
     except Exception as e:
         logger.error(f"  Could not connect to MySQL: {e}")
         logger.error("  Please create the database and user first:")
-        logger.error("    CREATE DATABASE novacorp_hr;")
-        logger.error("    CREATE USER 'novacorp_user'@'%' IDENTIFIED WITH mysql_native_password BY 'novacorp_pass';")
-        logger.error("    GRANT ALL PRIVILEGES ON novacorp_hr.* TO 'novacorp_user'@'%';")
+        logger.error("    CREATE DATABASE stafflyx_hr;")
+        logger.error("    CREATE USER 'stafflyx_user'@'%' IDENTIFIED WITH mysql_native_password BY 'stafflyx_pass';")
+        logger.error("    GRANT ALL PRIVILEGES ON stafflyx_hr.* TO 'stafflyx_user'@'%';")
         logger.error("    FLUSH PRIVILEGES;")
         logger.warning("  Continuing without MySQL — system will use JSON fallback.")
         return
@@ -341,7 +341,7 @@ def seed_mysql():
 
 
 def run_initial_index():
-    logger.info("Indexing seed knowledge base into ChromaDB...")
+    logger.info("Indexing seed knowledge base into FAISS...")
     from backend.ingestion.pipeline import ingest_all
     result = ingest_all(reset=True)
     logger.info(f"  Files indexed : {result['total_files']}")
@@ -365,7 +365,7 @@ def print_launch_info():
 |                                                              |
 |  Employee logins:  EMP001/1234  EMP002/5678  EMP003/9012    |
 |                    EMP004/3456  EMP005/7890                  |
-|  Admin login:      admin / novacorp@admin2024                |
+|  Admin login:      admin / stafflyx@admin2024                |
 |                                                              |
 |  Optional -- Enable Full AI:                                 |
 |  1. Install Ollama: https://ollama.com                       |

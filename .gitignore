@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Generated at runtime
+data/faiss_db/
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

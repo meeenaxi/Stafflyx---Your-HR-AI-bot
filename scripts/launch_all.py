@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-NovaCorp HR AI - Launch All Interfaces
+Stafflyx HR AI - Launch All Interfaces
 
 Starts Admin (port 7860) and Employee (port 7861) servers as separate subprocesses.
 Kills any existing process on those ports first to avoid bind errors on Windows.
@@ -66,7 +66,7 @@ USER_CMD = [
 def main():
     print("""
 +--------------------------------------------------------------+
-|         NovaCorp HR AI  --  Launching All Interfaces         |
+|         Stafflyx HR AI  --  Launching All Interfaces         |
 +--------------------------------------------------------------+
 |  Admin Console:    http://localhost:7860                     |
 |  Employee Portal:  http://localhost:7861                     |
@@ -91,7 +91,7 @@ def main():
     print("\nPress Ctrl+C to stop both servers.\n")
 
     def shutdown(signum, frame):
-        print("\nShutting down NovaCorp HR AI...")
+        print("\nShutting down Stafflyx HR AI...")
         admin_proc.terminate()
         user_proc.terminate()
         try:
